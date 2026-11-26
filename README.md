@@ -38,7 +38,7 @@ Whether you're a professional filmmaker or a content creator navigating the worl
 
 ## 🛠️ **Technology Stack**
 
-- **Backend:** C# (.NET 6)
+- **Backend:** C# (.NET 8)
 - **Frontend:** HTML, CSS, JavaScript
 - **AI Integration:** OpenAI GPT API (or other AI services)
 - **Testing Framework:** xUnit
@@ -48,9 +48,10 @@ Whether you're a professional filmmaker or a content creator navigating the worl
 ## 🚀 **Getting Started**
 
 ### Prerequisites
-- .NET 6.0 SDK or later
+- .NET 8 SDK
 - Visual Studio 2022 (recommended) or any IDE supporting C#
-- API key for the AI service (e.g., OpenAI)
+- Access to a SQL Server database
+- Gemini API key to use AI script generation
 
 ### Installation Steps
 1. **Clone the Repository**  
@@ -64,37 +65,35 @@ Whether you're a professional filmmaker or a content creator navigating the worl
    dotnet restore
    ```
 
-3. **Configure API Keys**  
-   Edit the `appsettings.json` file as shown in the **Configuration** section.
+3. **Configure local secrets**
+   The database connection string is required. Add it and the Gemini API key to .NET User Secrets (values are stored outside the repository):
+   ```bash
+   dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<SQL_SERVER_CONNECTION_STRING>"
+   dotnet user-secrets set "ApiKeys:Gemini" "<GEMINI_API_KEY>"
+   ```
+   Google sign-in is optional; if needed, configure its client ID and secret the same way:
+   ```bash
+   dotnet user-secrets set "Authentication:Google:ClientId" "<GOOGLE_CLIENT_ID>"
+   dotnet user-secrets set "Authentication:Google:ClientSecret" "<GOOGLE_CLIENT_SECRET>"
+   ```
 
 4. **Build and Run**  
    ```bash
-   dotnet build
-   dotnet run
+   dotnet run --project videoscriptAI.csproj
    ```
 
 5. **Access the Application**  
-   Open your browser and navigate to `http://localhost:5000`.
+   Open `http://localhost:5174` (or `https://localhost:7077`). These URLs come from the `videoscriptAI` launch profile.
 
 ---
 
 ## ⚙️ **Configuration**
 
-Customize the application by updating the `appsettings.json` file. Here's an example configuration:
+Store local credentials using .NET User Secrets rather than committing them to `appsettings.json`:
 
-```json
-{
-  "AIService": {
-    "Provider": "OpenAI",
-    "ApiKey": "YOUR_API_KEY_HERE",
-    "Model": "gpt-4"
-  },
-  "Application": {
-    "MaxScriptLength": 5000,
-    "DefaultLanguage": "en-US",
-    "TemplatePath": "./Templates"
-  }
-}
+```bash
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "<SQL_SERVER_CONNECTION_STRING>"
+dotnet user-secrets set "ApiKeys:Gemini" "<GEMINI_API_KEY>"
 ```
 
 

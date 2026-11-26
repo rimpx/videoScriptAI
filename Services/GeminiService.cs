@@ -32,7 +32,7 @@ namespace videoscriptAI.Services
             if (string.IsNullOrEmpty(_apiKey))
             {
                 _logger.LogError("Chiave API Gemini non configurata");
-                throw new InvalidOperationException("La chiave API Gemini non è configurata. Aggiungerla in appsettings.json.");
+                throw new InvalidOperationException("La chiave API Gemini non è configurata. Impostala con User Secrets o con la variabile d'ambiente ApiKeys__Gemini.");
             }
         }
 

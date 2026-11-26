@@ -14,11 +14,14 @@ var builder = WebApplication.CreateBuilder(args);
 // Registra HttpClientFactory PRIMA di altri servizi che potrebbero dipendere da esso
 builder.Services.AddHttpClient();
 
-// Inserimento diretto della stringa di connessione
-var connectionString = "workstation id=videoscriptAI.mssql.somee.com;packet size=4096;user id=rimpi_SQLLogin_1;pwd=3lymgrctfg;data source=videoscriptAI.mssql.somee.com;persist security info=False;initial catalog=videoscriptAI;TrustServerCertificate=True";
-Console.WriteLine($"Utilizzando SQL Server: {connectionString}");
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "La stringa di connessione 'DefaultConnection' non è configurata. " +
+        "Impostala con User Secrets o con la variabile d'ambiente ConnectionStrings__DefaultConnection.");
+}
 
-// Configurazione del DbContext con approccio semplificato 
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(connectionString));
 
